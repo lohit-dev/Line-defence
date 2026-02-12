@@ -7,6 +7,7 @@ import type {
   GameInitResponse,
 } from '../shared/types/api';
 import type { LeaderboardEntry } from '../shared/types/game';
+import { createPost } from './core/post.js';
 
 const app = express();
 
@@ -37,6 +38,31 @@ async function getLeaderboard(limit: number = 10): Promise<LeaderboardEntry[]> {
     return [];
   }
 }
+
+// --- Internal trigger endpoints (required by devvit.json) ---
+
+router.post('/internal/on-app-install', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
+// Called when a mod clicks "Create a new post" → "Line Defence" in the subreddit menu.
+// Creates a custom post and tells the client to navigate to it so the game is visible.
+router.post('/internal/menu/post-create', async (_req, res) => {
+  try {
+    const post = await createPost();
+    const url = post && typeof post === 'object' && 'url' in post ? (post as { url: string }).url : undefined;
+    if (url) {
+      res.status(200).json({ navigateTo: { url } });
+    } else {
+      res.status(200).json({ showToast: { text: 'Post created.', appearance: 'success' as const } });
+    }
+  } catch (e) {
+    console.error('post-create error:', e);
+    res.status(500).json({
+      showToast: { text: 'Failed to create post. Try again.', appearance: 'error' as const },
+    });
+  }
+});
 
 // --- API Endpoints ---
 

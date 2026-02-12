@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "line-defence",
+  "name": "linedefence",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
@@ -33,8 +33,5 @@
   },
   "triggers": {
     "onAppInstall": "/internal/on-app-install"
-  },
-  "dev": {
-    "subreddit": "line_defence_dev"
   }
 }
