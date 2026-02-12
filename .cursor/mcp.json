@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "devvit-mcp": {
+      "command": "npx",
+      "args": ["-y", "@devvit/mcp"]
+    },
+    "its-just-ui": {
+      "command": "npx",
+      "args": ["-y", "its-just-mcp"]
+    },
+    "docs-manager": {
+      "command": "npx",
+      "args": ["-y", "mcp-docs-service", "./docs"]
+    },
+    "panda": {
+      "command": "npx",
+      "args": ["-y", "@panda-css/mcp-server"]
+    },
+    "render": {
+      "url": "https://mcp.render.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "devvit-mcp": {
+      "command": "npx",
+      "args": ["-y", "@devvit/mcp"]
+    },
+    "its-just-ui": {
+      "command": "npx",
+      "args": ["-y", "its-just-mcp"]
+    },
+    "render": {
+      "url": "https://mcp.render.com/mcp"
+    }
+  }
+}
